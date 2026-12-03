@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zigpoll Site Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a short, careful audit note for a founder
+   IDEA a proofreader's ledger: every page's stated price ruled in a table, the odd one marked in brick
+   PICTURE the price ledger: five rows, page by page, $39 vs $29, with the cause written in the margin
+   COLOUR stone ground, black ink, brick #c8371e accent, white panels; night #171513
+   TYPE Schibsted Grotesk 800 for titles, 400/500 for text
+   LAYOUT laptop: title + summary left, ledger right; findings as text beside screenshots; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#141210,#eeeae4);--soft:light-dark(#5b554e,#a9a198);--rule:light-dark(#cfc9c1,#3a3530);--brick:light-dark(#c8371e,#ff6b4f);--ok:light-dark(#2f6b3a,#7cc48a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit;text-decoration-color:var(--brick);text-underline-offset:3px}
+.meta{color:var(--soft);font-size:15px;margin:14px 0 22px}
+.first{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lede{font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.fg{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.fg b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--soft)}
+.ledger{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 20px 14px}
+.ledger h3{font-size:16px;font-weight:700;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;font-weight:500;color:var(--soft);border-bottom:2px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:10px 8px;vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.num{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+tr.odd td.num{color:var(--brick)}
+tr.odd td:first-child{box-shadow:inset 3px 0 0 var(--brick)}
+td small{display:block;color:var(--soft);font-size:13px}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0;max-width:none}
+.note b{color:var(--brick)}
+.finding{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--rule)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;margin-bottom:12px;background:color-mix(in srgb,var(--brick) 14%,transparent);color:var(--brick)}
+.tag.low{background:color-mix(in srgb,var(--soft) 16%,transparent);color:var(--soft)}
+q{font-weight:700;quotes:"\201C" "\201D"}
+.shots{display:grid;gap:12px}
+figure{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--soft);padding:8px 12px;border-top:1px solid var(--rule)}
+figcaption a{overflow-wrap:anywhere}
+.fix{background:var(--panel);border-left:3px solid var(--ink);padding:12px 14px;border-radius:0 6px 6px 0;margin-top:14px}
+.fix p{margin:0;font-size:15px}
+.clean{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:8px 24px;padding:0;margin:14px 0 0;list-style:none}
+.clean li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.clean li span{color:var(--ok);font-weight:700;white-space:nowrap}
+.ai{background:var(--ink);color:var(--bg)}
+.ai .soft{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+blockquote{margin:0 0 18px;padding:14px 18px;border-left:3px solid var(--brick);font-size:18px;font-weight:500;background:color-mix(in srgb,var(--bg) 8%,transparent)}
+blockquote cite{display:block;font-size:13px;font-style:normal;margin-top:6px;opacity:.75}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;padding:12px 0 12px 44px;position:relative;border-bottom:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:50%;background:var(--brick);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+ol.steps b{display:block}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:22px}
+.proof div{border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:8px;padding:12px 14px;font-size:15px}
+.proof b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin-top:10px}
+.how div{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px;font-size:15px}
+.how b{display:block;margin-bottom:4px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.first,.finding,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}td.num{font-size:18px}th,td{padding:8px 5px}.lede{font-size:17px}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap first">
+  <div>
+    <h1>zigpoll.com gives two different starting prices</h1>
+    <p class="meta">Site check for Jason · Zigpoll · 3 December 2026 · read in 3 minutes</p>
+    <p class="lede">I ran my website-checking agent on 25 pages of zigpoll.com. It's one of the cleanest sites I've tested: 35 of the 36 facts repeated across pages match. I found two things worth fixing. Both are small, both are confirmed on the live site today, and each takes five minutes to fix.</p>
+    <div class="figs">
+      <div class="fg"><b>25</b><span>pages read</span></div>
+      <div class="fg"><b>252</b><span>statements checked</span></div>
+      <div class="fg"><b>35 / 36</b><span>repeated facts match</span></div>
+      <div class="fg"><b>2</b><span>things to fix</span></div>
+    </div>
+  </div>
+  <div class="ledger">
+    <h3>What each page says a paid plan starts at</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Page</th><th class="num">Starts at</th></tr></thead>
+      <tbody>
+        <tr class="odd"><td>Homepage, under "Sign up for free"<small>"Free plan · Paid from $39/mo"</small></td><td class="num">$39</td></tr>
+        <tr><td>Pricing page title in Google<small>"Pricing — Free Plan, Paid from $29/mo"</small></td><td class="num">$29</td></tr>
+        <tr><td>Klaviyo integration FAQ<small>"Every paid plan, from $29 a month."</small></td><td class="num">$29</td></tr>
+        <tr><td>Webflow integration page<small>"Paid plans start at $29 a month"</small></td><td class="num">$29</td></tr>
+        <tr><td>Pricing table, Standard plan<small>Monthly billing / yearly billing</small></td><td class="num">$39 / $29</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note"><b>Why:</b> $29 is the Standard plan billed yearly, and $39 is billed monthly. Only the pricing table says which one is which.</p>
+  </div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+
+  <div class="finding">
+    <div>
+      <span class="tag">Worth fixing · pricing clarity</span>
+      <h2>A merchant can read $29 and then see $39</h2>
+      <p>The Klaviyo and Webflow pages, and the Pricing page's Google title, all say paid plans start at <q>$29 a month</q>. The homepage says <q>Paid from $39/mo</q>. Both numbers are correct, but nothing next to the $29 says it's the price when you pay for a year up front.</p>
+      <p>A store owner who comes in from a Klaviyo search reads $29, clicks <q>See pricing</q>, lands on the monthly toggle and sees $39. The first number they meet is lower than the price they actually pay, which can feel misleading even when it isn't.</p>
+      <div class="fix"><p><b>Suggested fix:</b> say the billing period wherever the price appears, for example "from $29/mo billed yearly ($39 monthly)". Or use $39 everywhere outside the pricing table, to match the homepage.</p></div>
+    </div>
+    <div class="shots">
+      <figure><img src="home-39.png" alt="Zigpoll homepage under the Sign up for free button: Free plan, Paid from $39/mo" loading="lazy"><figcaption>Homepage · <a href="https://www.zigpoll.com/">zigpoll.com</a></figcaption></figure>
+      <figure><img src="klaviyo-29.png" alt="Klaviyo integration FAQ: Every paid plan, from $29 a month" loading="lazy"><figcaption>Klaviyo FAQ · <a href="https://www.zigpoll.com/integrations/klaviyo">zigpoll.com/integrations/klaviyo</a></figcaption></figure>
+      <figure><img src="webflow-29.png" alt="Webflow integration page: Paid plans start at $29 a month" loading="lazy"><figcaption>Webflow page · <a href="https://www.zigpoll.com/integrations/webflow">zigpoll.com/integrations/webflow</a></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="finding">
+    <div>
+      <span class="tag low">Small · legal text</span>
+      <h2>"In contact, tort" should be "in contract, tort"</h2>
+      <p>Section 13.4 of the Terms (Nature of Claims and Failure of Essential Purpose) reads <q>whether in contact, tort (including negligence), strict liability or otherwise</q>. "Contract, tort, strict liability" is the standard legal phrase, so this is a one-letter typo. It's in the limitation-of-liability clause, which is where a lawyer on the customer's side is most likely to read closely.</p>
+      <div class="fix"><p><b>Suggested fix:</b> change "contact" to "contract" in §13.4.</p></div>
+    </div>
+    <div class="shots">
+      <figure><img src="terms-contact.png" alt="Terms section 13.4 with the words whether in contact, tort" loading="lazy"><figcaption>Terms §13.4 · <a href="https://www.zigpoll.com/terms-and-policies">zigpoll.com/terms-and-policies</a></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="finding" style="display:block">
+    <h2>Everything else checked out</h2>
+    <p>These facts appear on two or more pages, and every page agrees:</p>
+    <ul class="clean">
+      <li>Free plan: 50 responses a month<span>9 pages</span></li>
+      <li>Free plan price: $0<span>7 pages</span></li>
+      <li>Klaviyo integration<span>10 pages</span></li>
+      <li>Slack integration<span>8 pages</span></li>
+      <li>Google Sheets integration<span>7 pages</span></li>
+      <li>Shopify Flow integration<span>6 pages</span></li>
+      <li>Zapier integration<span>5 pages</span></li>
+      <li>MCP server<span>4 pages</span></li>
+      <li>AI theme sorting<span>4 pages</span></li>
+      <li>CSV export on all plans<span>3 pages</span></li>
+      <li>Lite plan limits (emails, SMS, AI credits)<span>2 pages each</span></li>
+      <li>Shopify review count<span>4 pages</span></li>
+    </ul>
+  </div>
+
+</div>
+</section>
+
+<section class="band ai">
+<div class="wrap cols">
+  <div>
+    <h2>One more idea: measuring the AI insights</h2>
+    <p class="soft">Zigpoll has 5.0 stars from 607 reviews on the Shopify App Store. The most recent critical review is about the AI:</p>
+    <blockquote>"The AI is extremely inaccurate. So much that it's nearly useless."<cite>Shopify App Store review, 14 April 2026</cite></blockquote>
+    <p class="soft">I'm an AI engineer, and checking whether AI output is accurate is most of what I do. A review like this usually means the summaries sometimes say things the responses don't support. That can be measured and then driven down, instead of fixed by guessing at prompts.</p>
+    <div class="proof">
+      <div><b>100%</b>precision on 904 planted website errors, held-out test set (the agent that made this report)</div>
+      <div><b>+11%</b>quality gain for an AI writer, proven by blind A/B scoring before it shipped</div>
+    </div>
+  </div>
+  <div>
+    <h3>How I'd check Zigpoll's AI insights in a week</h3>
+    <ol class="steps">
+      <li><b>Build a test set</b>About 50 survey response sets with known themes. Some are real and anonymised, some are made up with planted answers.</li>
+      <li><b>Score every insight</b>Each sentence in a summary gets checked: do the responses support it, how many responses back it, and did it miss a big theme?</li>
+      <li><b>Get a baseline</b>One number for accuracy and one for coverage, plus a list of the worst cases.</li>
+      <li><b>Fix and prove it</b>Change the prompt, model or grouping, and ship only when the score goes up, with no regressions.</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h2>How this report was made</h2>
+  <div class="how">
+    <div><b>Read</b>The agent opened 25 public pages of zigpoll.com, using a real browser where a page needs JavaScript.</div>
+    <div><b>Extract</b>A model pulled out every checkable statement: prices, limits, integrations, features. Each one is kept with its exact quote.</div>
+    <div><b>Verify</b>Code confirms that each quote is on the page word for word, and drops any it can't find (27 here).</div>
+    <div><b>Compare</b>Code groups the same fact across pages and flags any disagreement. A stronger model can only veto a flag, never add one.</div>
+  </div>
+  <p class="meta" style="margin-top:22px">Run time 1 min 45 s · model cost about $0.07 · findings re-checked by hand on 3 December 2026.</p>
+  <footer>Prepared for Jason at Zigpoll by <a href="/">Tirth Parikh</a>, AI engineer. Happy to share the full list of 252 checked statements.</footer>
+</div>
+</section>
+
+</body>
+</html>
